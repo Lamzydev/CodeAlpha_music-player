@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="player">
+
+  <!-- Art -->
+  <div class="art-wrap" id="art-wrap">
+    <div class="art-bg" id="art-bg"></div>
+    <img id="art-img" src="" alt="image"
+    style="width:60%;height:100%;object-fit:cover;position:relative;z-index:1;" />
+      <div class="track-badge" id="track-badge">1 / 5</div>
+  </div>
+
+  <!-- Song info -->
+  <div class="song-info">
+    <div class="song-text">
+      <p id="song-title">Don't Care</p>
+      <p id="song-artist">Wizkid</p>
+    </div>
+    <button class="like-btn" id="like-btn" onclick="toggleLike()" title="Like">♡</button>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress-section">
+    <div class="progress-bar" id="progress-bar" onclick="seek(event)">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="time-row">
+      <span id="current-time">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+  </div>
+
+  <!-- Volume control -->
+  <div class="volume-section">
+    <span class="vol-label" id="vol-icon">🔈</span>
+    <input type="range" id="volume-slider" min="0" max="100" value="80"
+      oninput="setVolume(this.value)" />
+    <span id="vol-value">80%</span>
+  </div>
+
+  <!-- Shuffle / Repeat -->
+  <div class="extras">
+    <button class="extra-btn" id="btn-shuffle" onclick="toggleShuffle()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 3 21 3 21 8"/>
+        <line x1="4" y1="20" x2="21" y2="3"/>
+        <polyline points="21 16 21 21 16 21"/>
+        <line x1="15" y1="15" x2="21" y2="21"/>
+      </svg>
+      Shuffle
+    </button>
+    <button class="extra-btn" id="btn-repeat" onclick="toggleRepeat()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="17 1 21 5 17 9"/>
+        <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+        <polyline points="7 23 3 19 7 15"/>
+        <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+      </svg>
+      Repeat
+    </button>
+  </div>
+
+
+  <div class="controls">
+
+   
+    <button class="ctrl-btn" onclick="prevTrack()" title="Previous (← arrow)">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+      </svg>
+    </button>
+
+    <!-- Play / Pause -->
+    <button class="play-btn" id="play-btn" onclick="togglePlay()" title="Play / Pause (Space)">
+      <svg id="icon-play" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      <svg id="icon-pause" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+      </svg>
+    </button>
+
+    <!-- Next -->
+    <button class="ctrl-btn" onclick="nextTrack()" title="Next (→ arrow)">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+      </svg>
+    </button>
+
+  </div>
+
+   <!-- //toggle -->
+  <button class="pl-toggle" onclick="togglePlaylist()">▾ &nbsp;Playlist</button>
+  <div class="playlist" id="playlist"></div>
+
+</div>
+
+<audio id="audio" preload="auto"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
